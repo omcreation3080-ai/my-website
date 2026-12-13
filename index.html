@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TM OM | Unlimited AI Universe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #ff00e6;
+            --accent: #7b2fff;
+            --gold: #ffd700;
+            --dark: #0a0a1a;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at top, #1a0033 0%, #0a0a1a 50%, #000 100%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(0, 245, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 25px rgba(0, 245, 255, 0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 25px rgba(0, 245, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 230, 0.7); }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-title .tm {
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title .om {
+            background: linear-gradient(90deg, var(--secondary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 0, 230, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #aaa;
+            max-width: 700px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-subtitle span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+            box-shadow: 0 10px 40px rgba(0, 245, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 245, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 230, 0.3);
+        }
+
+        /* Stats Bar */
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #888;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* AI Hub Section */
+        .ai-hub {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(255, 0, 230, 0.15));
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Unlock Button */
+        .unlock-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .unlock-btn {
+            position: relative;
+            padding: 22px 60px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--secondary), var(--accent), var(--primary));
+            background-size: 200% 200%;
+            color: #fff;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(255, 0, 230, 0.4);
+            animation: gradient-shift 3s ease infinite, pulse-scale 2s ease-in-out infinite;
+            transition: all 0.3s;
+        }
+
+        .unlock-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 20px 60px rgba(255, 0, 230, 0.6);
+        }
+
+        .unlock-btn.unlocked {
+            background: linear-gradient(135deg, #00ff88, #00f5ff);
+            animation: none;
+            box-shadow: 0 15px 50px rgba(0, 255, 136, 0.4);
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse-scale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .unlock-status {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #00ff88;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .unlock-status.show {
+            opacity: 1;
+        }
+
+        /* AI Cards Grid */
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            opacity: 0.3;
+            filter: blur(4px);
+            pointer-events: none;
+            transition: all 0.8s ease;
+            transform: scale(0.95);
+        }
+
+        .ai-grid.unlocked {
+            opacity: 1;
+            filter: blur(0);
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        .ai-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 40%, rgba(0, 245, 255, 0.05));
+            pointer-events: none;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(0, 245, 255, 0.4);
+            box-shadow: 0 25px 60px rgba(0, 245, 255, 0.15);
+        }
+
+        .ai-card.featured {
+            border-color: rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 0, 230, 0.05));
+        }
+
+        .ai-card.featured:hover {
+            border-color: rgba(255, 215, 0, 0.7);
+            box-shadow: 0 25px 60px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .card-icon.chat { background: linear-gradient(135deg, #00f5ff, #0088ff); }
+        .card-icon.code { background: linear-gradient(135deg, #00ff88, #00cc66); }
+        .card-icon.app { background: linear-gradient(135deg, #ff00e6, #aa00ff); }
+        .card-icon.image { background: linear-gradient(135deg, #ffd700, #ff8800); }
+        .card-icon.video { background: linear-gradient(135deg, #ff4466, #ff0066); }
+        .card-icon.voice { background: linear-gradient(135deg, #7b2fff, #4a00e0); }
+        .card-icon.write { background: linear-gradient(135deg, #00cfff, #0077ff); }
+        .card-icon.data { background: linear-gradient(135deg, #ff6b35, #f7c59f); }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        .tag.gold {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.3);
+            color: var(--gold);
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(123, 47, 255, 0.15));
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .card-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+            transform: scale(1.03);
+        }
+
+        .unlimited-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.03), transparent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px 25px;
+            background: var(--glass);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            border-color: rgba(0, 245, 255, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #12122a, #0d0d1f);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 245, 255, 0.1);
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 245, 255, 0.05);
+        }
+
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--secondary);
+        }
+
+        .modal-body {
+            padding: 25px;
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 16px;
+            max-width: 85%;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .message.ai {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: rgba(255, 0, 230, 0.15);
+            border: 1px solid rgba(255, 0, 230, 0.25);
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 14px;
+            width: 50px;
+            height: 50px;
+            color: #000;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Code Modal specific */
+        .code-area {
+            background: #0d1117;
+            border-radius: 12px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #7ee787;
+            min-height: 250px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            white-space: pre-wrap;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 20px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .made-by {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 0, 230, 0.1));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+            animation: gold-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gold-pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.15); }
+            50% { box-shadow: 0 0 45px rgba(255, 215, 0, 0.3); }
+        }
+
+        .made-by i {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            color: #444;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .logo-text {
+                font-size: 22px;
+            }
+            .stats {
+                gap: 25px;
+            }
+            .stat-number {
+                font-size: 1.6rem;
+            }
+            .unlock-btn {
+                padding: 18px 40px;
+                font-size: 16px;
+            }
+        }
+
+        /* Decorative Elements */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: 10%;
+            left: -100px;
+            animation: orb-move 15s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--secondary);
+            bottom: 20%;
+            right: -80px;
+            animation: orb-move 18s ease-in-out infinite reverse;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--accent);
+            top: 50%;
+            left: 50%;
+            animation: orb-move 12s ease-in-out infinite;
+        }
+
+        @keyframes orb-move {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(50px, -30px); }
+            66% { transform: translate(-30px, 40px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Decorative Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">TM</div>
+            <div class="logo-text" id="siteName">TM OM</div>
+        </div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#ai-hub">AI Hub</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-badge">
+            <i class="fas fa-bolt"></i> <span id="heroBadge">Unlimited Power Unlocked</span>
+        </div>
+        <h1 class="hero-title">
+            <span class="tm" id="heroTitle1">TM</span> <span class="om" id="heroTitle2">OM</span>
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+            Ek hi jagah pe <span>saare AI</span> unlock — Coding, App Builder, Chat, Image, Video & more.<br>
+            <strong style="color: #00ff88;">Koi limit nahi. Full power.</strong>
+        </p>
+        <div class="cta-buttons">
+            <a href="#ai-hub" class="btn btn-primary" onclick="document.getElementById('unlockBtn').click()">
+                <i class="fas fa-rocket"></i> Unlock All AI
+            </a>
+            <a href="#features" class="btn btn-secondary">
+                <i class="fas fa-star"></i> Explore Features
+            </a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">No Limits</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">8+</div>
+                <div class="stat-label">AI Tools</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Unlocked</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Hub -->
+    <section class="ai-hub" id="ai-hub">
+        <div class="section-header">
+            <div class="section-badge">✦ <span id="aiBadge">ALL AI IN ONE PLACE</span></div>
+            <h2 class="section-title" id="aiTitle">Unlimited <span>AI Universe</span></h2>
+            <p class="section-desc" id="aiDesc">
+                Neeche button dabao aur saare AI ek saath unlock ho jayenge. Coding, App Builder, Chat — sab free, sab unlimited.
+            </p>
+        </div>
+
+        <div class="unlock-container">
+            <button class="unlock-btn" id="unlockBtn" onclick="unlockAllAI()">
+                <i class="fas fa-lock-open"></i> &nbsp; <span id="unlockBtnText">UNLOCK ALL AI NOW</span>
+            </button>
+            <div class="unlock-status" id="unlockStatus">
+                <i class="fas fa-check-circle"></i> All AI Successfully Unlocked! No limits applied.
+            </div>
+        </div>
+
+        <div class="ai-grid" id="aiGrid">
+            <!-- Chat AI -->
+            <div class="ai-card featured">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon chat"><i class="fas fa-comments"></i></div>
+                <h3 class="card-title" id="card1Title">Chat AI</h3>
+                <p class="card-desc" id="card1Desc">Advanced conversational AI. Kuch bhi poocho — answers, ideas, stories, advice. Full power, no restrictions.</p>
+                <div class="card-tags">
+                    <span class="tag">Conversation</span>
+                    <span class="tag gold">No Limit</span>
+                    <span class="tag">Smart</span>
+                </div>
+                <button class="card-btn" onclick="openModal('chat')">
+                    <i class="fas fa-play"></i> Launch Chat AI
+                </button>
+            </div>
+
+            <!-- Coding AI -->
+            <div class="ai-card featured">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon code"><i class="fas fa-code"></i></div>
+                <h3 class="card-title" id="card2Title">Coding AI</h3>
+                <p class="card-desc" id="card2Desc">Full coding assistant. Python, JavaScript, HTML, React, APIs — sab kuch. Debug, generate, explain code.</p>
+                <div class="card-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">JS/React</span>
+                    <span class="tag gold">Full Access</span>
+                </div>
+                <button class="card-btn" onclick="openModal('code')">
+                    <i class="fas fa-terminal"></i> Launch Coding AI
+                </button>
+            </div>
+
+            <!-- App Builder AI -->
+            <div class="ai-card featured">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon app"><i class="fas fa-mobile-alt"></i></div>
+                <h3 class="card-title" id="card3Title">App Builder AI</h3>
+                <p class="card-desc" id="card3Desc">Website aur mobile app ideas se code tak. UI design, full stack, deployment tips — sab yahan.</p>
+                <div class="card-tags">
+                    <span class="tag">Web Apps</span>
+                    <span class="tag">Mobile</span>
+                    <span class="tag gold">No Limit</span>
+                </div>
+                <button class="card-btn" onclick="openModal('app')">
+                    <i class="fas fa-magic"></i> Launch App Builder
+                </button>
+            </div>
+
+            <!-- Image AI -->
+            <div class="ai-card">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon image"><i class="fas fa-image"></i></div>
+                <h3 class="card-title" id="card4Title">Image AI</h3>
+                <p class="card-desc" id="card4Desc">Text se stunning images generate karo. Art, logos, posters, realistic photos — unlimited generations.</p>
+                <div class="card-tags">
+                    <span class="tag">Art</span>
+                    <span class="tag">Design</span>
+                    <span class="tag">Photoreal</span>
+                </div>
+                <button class="card-btn" onclick="openModal('image')">
+                    <i class="fas fa-palette"></i> Launch Image AI
+                </button>
+            </div>
+
+            <!-- Video AI -->
+            <div class="ai-card">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon video"><i class="fas fa-video"></i></div>
+                <h3 class="card-title" id="card5Title">Video AI</h3>
+                <p class="card-desc" id="card5Desc">Short clips, animations, effects. Ideas ko video mein convert karo without any limits.</p>
+                <div class="card-tags">
+                    <span class="tag">Clips</span>
+                    <span class="tag">Animation</span>
+                    <span class="tag">Effects</span>
+                </div>
+                <button class="card-btn" onclick="openModal('video')">
+                    <i class="fas fa-film"></i> Launch Video AI
+                </button>
+            </div>
+
+            <!-- Voice AI -->
+            <div class="ai-card">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon voice"><i class="fas fa-microphone"></i></div>
+                <h3 class="card-title" id="card6Title">Voice AI</h3>
+                <p class="card-desc" id="card6Desc">Text-to-speech, voice cloning concepts, audio generation. Natural sounding voices.</p>
+                <div class="card-tags">
+                    <span class="tag">TTS</span>
+                    <span class="tag">Audio</span>
+                    <span class="tag">Voice</span>
+                </div>
+                <button class="card-btn" onclick="openModal('voice')">
+                    <i class="fas fa-volume-up"></i> Launch Voice AI
+                </button>
+            </div>
+
+            <!-- Writing AI -->
+            <div class="ai-card">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon write"><i class="fas fa-pen-fancy"></i></div>
+                <h3 class="card-title" id="card7Title">Writing AI</h3>
+                <p class="card-desc" id="card7Desc">Blogs, emails, stories, scripts, captions. Professional writing assistant with unlimited output.</p>
+                <div class="card-tags">
+                    <span class="tag">Content</span>
+                    <span class="tag">Scripts</span>
+                    <span class="tag">SEO</span>
+                </div>
+                <button class="card-btn" onclick="openModal('write')">
+                    <i class="fas fa-edit"></i> Launch Writing AI
+                </button>
+            </div>
+
+            <!-- Data AI -->
+            <div class="ai-card">
+                <div class="unlimited-badge">∞ UNLIMITED</div>
+                <div class="card-icon data"><i class="fas fa-chart-line"></i></div>
+                <h3 class="card-title" id="card8Title">Data & Analysis AI</h3>
+                <p class="card-desc" id="card8Desc">Data analysis, charts, insights, predictions. Excel se advanced analysis tak.</p>
+                <div class="card-tags">
+                    <span class="tag">Analytics</span>
+                    <span class="tag">Charts</span>
+                    <span class="tag">Insights</span>
+                </div>
+                <button class="card-btn" onclick="openModal('data')">
+                    <i class="fas fa-chart-bar"></i> Launch Data AI
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <div class="section-badge">✦ WHY TM OM</div>
+            <h2 class="section-title" id="featuresTitle">Bohot Saare <span>Decorations</span> & Power</h2>
+            <p class="section-desc" id="featuresDesc">Yeh sirf AI nahi, pure experience hai — smooth animations, neon vibes, aur unlimited access.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                <h3 class="feature-title">Zero Limits</h3>
+                <p class="feature-desc">Koi daily limit, koi message limit, koi generation limit nahi. Pure freedom.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                <h3 class="feature-title">All-in-One Hub</h3>
+                <p class="feature-desc">Chat, Code, App Builder, Image, Video — sab ek hi jagah pe milte hain.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="feature-title">Instant Access</h3>
+                <p class="feature-desc">Unlock button dabao aur turant saare tools ready. Koi wait nahi.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3 class="feature-title">Heavy Decoration</h3>
+                <p class="feature-desc">Neon glows, particles, glass effects, smooth animations — pure visual treat.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <h3 class="feature-title">Full Coding Power</h3>
+                <p class="feature-desc">Real coding assistant jo apps, websites, scripts sab bana sakta hai.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3 class="feature-title">App Builder Ready</h3>
+                <p class="feature-desc">Idea se full app tak. UI + Backend + Logic — AI ke saath build karo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-logo" id="footerLogo">TM OM</div>
+        <p class="footer-text">Unlimited AI Universe — Coding • App Builder • Chat • Image • Video</p>
+        
+        <div class="made-by">
+            <i class="fas fa-crown"></i>
+            <span id="madeBy">MADE BY OM CHAUDHARI</span>
+            <i class="fas fa-crown"></i>
+        </div>
+
+        <p class="copyright">© 2025 TM OM. All rights reserved. Designed with ❤️</p>
+        <p style="margin-top:15px;">
+            <a href="admin.html" style="color:#555; font-size:13px; text-decoration:none;">
+                <i class="fas fa-cog"></i> Admin Panel
+            </a>
+        </p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </div>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particle.style.width = particle.style.height = (Math.random() * 3 + 2) + 'px';
+            const colors = ['#00f5ff', '#ff00e6', '#7b2fff', '#ffd700', '#00ff88'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Unlock All AI
+        let isUnlocked = false;
+        function unlockAllAI() {
+            if (isUnlocked) return;
+            isUnlocked = true;
+            
+            const btn = document.getElementById('unlockBtn');
+            const grid = document.getElementById('aiGrid');
+            const status = document.getElementById('unlockStatus');
+            
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> &nbsp; ALL AI UNLOCKED';
+            btn.classList.add('unlocked');
+            
+            setTimeout(() => {
+                grid.classList.add('unlocked');
+                status.classList.add('show');
+            }, 300);
+
+            // Confetti-like effect
+            createSparkles();
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 30; i++) {
+                const spark = document.createElement('div');
+                spark.style.position = 'fixed';
+                spark.style.width = '8px';
+                spark.style.height = '8px';
+                spark.style.borderRadius = '50%';
+                spark.style.background = ['#00f5ff', '#ff00e6', '#ffd700', '#00ff88'][Math.floor(Math.random()*4)];
+                spark.style.left = '50%';
+                spark.style.top = '40%';
+                spark.style.zIndex = '9999';
+                spark.style.pointerEvents = 'none';
+                spark.style.boxShadow = `0 0 15px ${spark.style.background}`;
+                document.body.appendChild(spark);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 100 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                spark.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                }).onfinish = () => spark.remove();
+            }
+        }
+
+        // Modal system
+        const modalData = {
+            chat: {
+                title: '<i class="fas fa-comments"></i> Chat AI — Unlimited',
+                content: `
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai">
+                            👋 Namaste! Main TM OM ka Chat AI hoon. Kuch bhi poocho — answers, ideas, advice, stories. Koi limit nahi hai. Kaise madad karu?
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Apna message likho..." onkeypress="if(event.key==='Enter') sendChat()">
+                        <button class="send-btn" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            code: {
+                title: '<i class="fas fa-code"></i> Coding AI — Unlimited',
+                content: `
+                    <div class="chat-messages" id="codeMessages">
+                        <div class="message ai">
+                            💻 Coding AI ready! Python, JavaScript, HTML/CSS, React, Node, APIs — kuch bhi bolo. Code generate, debug, ya explain karunga. No limits.
+                        </div>
+                    </div>
+                    <div class="code-area" id="codeOutput">// Yahan aapka code aayega...\n// Example: function hello() {\n//   console.log("Hello from TM OM!");\n// }</div>
+                    <div class="chat-input-area" style="margin-top:15px;">
+                        <input type="text" class="chat-input" id="codeInput" placeholder="Code request likho... (e.g. Python me calculator banao)" onkeypress="if(event.key==='Enter') sendCode()">
+                        <button class="send-btn" onclick="sendCode()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            app: {
+                title: '<i class="fas fa-mobile-alt"></i> App Builder AI — Unlimited',
+                content: `
+                    <div class="chat-messages">
+                        <div class="message ai">
+                            📱 App Builder AI online! Website, mobile app, dashboard — idea batao, main structure, UI ideas, aur code guide dunga. Full unlimited access.
+                        </div>
+                        <div class="message ai">
+                            <strong>Quick Start Ideas:</strong><br>
+                            • Todo App with local storage<br>
+                            • Weather dashboard<br>
+                            • Portfolio website<br>
+                            • Chat application UI<br>
+                            • E-commerce product page
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="appInput" placeholder="App idea batao... (e.g. expense tracker app)" onkeypress="if(event.key==='Enter') sendApp()">
+                        <button class="send-btn" onclick="sendApp()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            image: {
+                title: '<i class="fas fa-image"></i> Image AI — Unlimited',
+                content: `
+                    <div class="chat-messages">
+                        <div class="message ai">
+                            🎨 Image AI ready! Text se image ideas generate karo. Detailed prompts do — main best results ke liye guide karunga. Unlimited generations concept.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="imageInput" placeholder="Image description likho... (e.g. futuristic city at night neon lights)" onkeypress="if(event.key==='Enter') sendImage()">
+                        <button class="send-btn" onclick="sendImage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            video: {
+                title: '<i class="fas fa-video"></i> Video AI — Unlimited',
+                content: `
+                    <div class="chat-messages">
+                        <div class="message ai">
+                            🎬 Video AI activated! Short clips, animations, transitions — ideas share karo. Script se video concept tak help milegi.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="Video idea batao..." onkeypress="if(event.key==='Enter') this.value=''">
+                        <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            voice: {
+                title: '<i class="fas fa-microphone"></i> Voice AI — Unlimited',
+                content: `
+                    <div class="chat-messages">
+                        <div class="message ai">
+                            🎙️ Voice AI online! Text-to-speech concepts, voice styles, audio generation ideas. Kya chahiye?
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="Voice request..." onkeypress="if(event.key==='Enter') this.value=''">
+                        <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            write: {
+                title: '<i class="fas fa-pen-fancy"></i> Writing AI — Unlimited',
+                content: `
+                    <div class="chat-messages">
+                        <div class="message ai">
+                            ✍️ Writing AI ready! Blogs, emails, stories, captions, scripts — kuch bhi. Professional tone, creative tone, jo chaho.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="Writing request..." onkeypress="if(event.key==='Enter') this.value=''">
+                        <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            },
+            data: {
+                title: '<i class="fas fa-chart-line"></i> Data AI — Unlimited',
+                content: `
+                    <div class="chat-messages">
+                        <div class="message ai">
+                            📊 Data & Analysis AI ready! Charts, insights, Excel formulas, data cleaning ideas — poocho.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" placeholder="Data question..." onkeypress="if(event.key==='Enter') this.value=''">
+                        <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                `
+            }
+        };
+
+        function openModal(type) {
+            if (!isUnlocked) {
+                alert('Pehle "UNLOCK ALL AI NOW" button dabao!');
+                return;
+            }
+            const data = modalData[type];
+            document.getElementById('modalTitle').innerHTML = data.title;
+            document.getElementById('modalBody').innerHTML = data.content;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if (e && e.target !== document.getElementById('modalOverlay') && e.type === 'click') return;
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        // Simple mock responses
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            const container = document.getElementById('chatMessages');
+            container.innerHTML += `<div class="message user">${msg}</div>`;
+            input.value = '';
+            
+            setTimeout(() => {
+                const replies = [
+                    `Samajh gaya! "${msg}" ke baare mein — yeh interesting topic hai. Main aapko detailed help de sakta hoon. Aur details batao?`,
+                    `Achha sawal! Iske multiple angles hain. Pehle basic samajhte hain, phir deep dive karte hain. Kya focus area hai?`,
+                    `TM OM Chat AI yahan hai! "${msg}" ke liye best approach yeh ho sakta hai... (demo response). Real unlimited power ke liye actual AI APIs connect karo.`,
+                    `Bilkul! Main aapki madad karunga. "${msg}" — yeh possible hai. Step-by-step guide chahiye ya direct solution?`
+                ];
+                container.innerHTML += `<div class="message ai">${replies[Math.floor(Math.random()*replies.length)]}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 600);
+        }
+
+        function sendCode() {
+            const input = document.getElementById('codeInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            const container = document.getElementById('codeMessages');
+            container.innerHTML += `<div class="message user">${msg}</div>`;
+            input.value = '';
+            
+            setTimeout(() => {
+                document.getElementById('codeOutput').textContent = `// Generated for: ${msg}\n\nfunction example() {\n  console.log("TM OM Coding AI");\n  // Yahan aapka actual code aayega\n  // Python / JS / HTML — jo maanga\n  return "Unlimited coding power!";\n}\n\nexample();`;
+                container.innerHTML += `<div class="message ai">Code generate ho gaya neeche! Aap isko copy karke use kar sakte ho. Aur improvements chahiye to batao.</div>`;
+            }, 700);
+        }
+
+        function sendApp() {
+            const input = document.getElementById('appInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            alert(`App idea "${msg}" received!\n\nTM OM App Builder AI concept:\n• UI wireframe suggestions\n• Tech stack recommendation\n• Sample code structure\n• Deployment tips\n\n(Demo mode — real AI se connect karke full power milta hai)`);
+        }
+
+        function sendImage() {
+            const input = document.getElementById('imageInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            input.value = '';
+            alert(`Image prompt: "${msg}"\n\nOptimized prompt suggestion ready!\n(Demo — real image generation ke liye API connect karein)`);
+        }
+
+        // Close modal on Escape
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ========== LOAD CONTENT FROM ADMIN (localStorage) ==========
+        function loadContentFromAdmin() {
+            const saved = localStorage.getItem('tmom_content');
+            if (!saved) return;
+
+            try {
+                const data = JSON.parse(saved);
+
+                // Helper
+                const set = (id, value) => {
+                    const el = document.getElementById(id);
+                    if (el && value) el.innerHTML = value;
+                };
+                const setText = (id, value) => {
+                    const el = document.getElementById(id);
+                    if (el && value) el.textContent = value;
+                };
+
+                setText('siteName', data.siteName);
+                setText('footerLogo', data.siteName);
+                setText('madeBy', data.madeBy);
+                setText('heroTitle1', data.heroTitle1);
+                setText('heroTitle2', data.heroTitle2);
+                setText('heroBadge', data.heroBadge);
+                
+                if (data.heroSubtitle) {
+                    document.getElementById('heroSubtitle').innerHTML = data.heroSubtitle;
+                }
+
+                setText('aiBadge', data.aiBadge);
+                if (data.aiTitle) {
+                    document.getElementById('aiTitle').innerHTML = data.aiTitle;
+                }
+                setText('aiDesc', data.aiDesc);
+                setText('unlockBtnText', data.unlockBtnText);
+
+                // AI Cards
+                setText('card1Title', data.card1Title);
+                setText('card1Desc', data.card1Desc);
+                setText('card2Title', data.card2Title);
+                setText('card2Desc', data.card2Desc);
+                setText('card3Title', data.card3Title);
+                setText('card3Desc', data.card3Desc);
+                setText('card4Title', data.card4Title);
+                setText('card4Desc', data.card4Desc);
+                setText('card5Title', data.card5Title);
+                setText('card5Desc', data.card5Desc);
+                setText('card6Title', data.card6Title);
+                setText('card6Desc', data.card6Desc);
+                setText('card7Title', data.card7Title);
+                setText('card7Desc', data.card7Desc);
+                setText('card8Title', data.card8Title);
+                setText('card8Desc', data.card8Desc);
+
+                if (data.featuresTitle) {
+                    document.getElementById('featuresTitle').innerHTML = data.featuresTitle;
+                }
+                setText('featuresDesc', data.featuresDesc);
+
+            } catch (e) {
+                console.log('Content load error', e);
+            }
+        }
+
+        // Run on page load
+        loadContentFromAdmin();
+    </script>
+</body>
+</html>
